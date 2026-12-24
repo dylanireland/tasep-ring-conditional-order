@@ -1,0 +1,41 @@
+name: check the counterexamples
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unequal rates and small rings
+        run: python3 verify.py
+      - name: Check them again with the second program
+        run: python3 second_check.py
+      - name: Equal rates, both examples with 13 letters
+        run: python3 equal_rates.py
+
+  cpp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Equal rates, all words with at most 12 letters
+        run: |
+          c++ -O3 -std=c++17 -o all_words all_words.cpp
+          ./all_words 12
+      - name: Equal rates, both examples with 13 letters in two ways
+        run: |
+          c++ -O3 -std=c++17 -o thirteen thirteen.cpp
+          ./thirteen

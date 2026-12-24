@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "On a conjecture of Aas and Sjöstrand about the TASEP on a ring"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Aas and Sjöstrand conjectured in 2013 how the large letters are arranged in a stationary random permutation of the
+  multispecies TASEP on a ring if the places of the small letters are given: the most probable order is cyclically
+  ascending, the least probable one cyclically descending. This repository has a paper with counterexamples to the first
+  statement for equal rates, with 13 letters, and to both statements for unequal rates, with 6 letters and more, and
+  programs that check them in exact arithmetic. Not peer reviewed. The programs are under the MIT License. The paper and
+  the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - TASEP on a ring
+  - exclusion process
+  - multi-line queue
+  - stationary distribution
+  - counterexample

@@ -1,0 +1,648 @@
+% On a conjecture of Aas and Sjostrand about the TASEP on a ring. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On a conjecture of Aas and Sjostrand about the TASEP on a ring}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\WW}{\mathcal W}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[A conjecture about the TASEP on a ring]{On a conjecture of Aas and Sj\"ostrand about the TASEP on a ring}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60K35, 05A05, 60J27, 82C22}
+\keywords{exclusion process, TASEP on a ring, multi-line queue, stationary distribution, random permutation}
+
+\begin{document}
+
+\begin{abstract}
+In the multispecies TASEP on a ring of $n$ sites the letters $1,\dots,n$ stand on the sites, and a letter $i<n$
+exchanges places with its left neighbor at rate $1/t_i$ if that neighbor is larger. Aas and Sj\"ostrand
+conjectured: given the places of the letters $1,\dots,k$ in a stationary random permutation, the most probable
+order of the other letters is cyclically ascending, and the least probable one is cyclically descending. They had
+checked this for equal rates and $n\le10$. We show that the first half is false for equal rates. The smallest
+counterexamples have $n=13$ and come from an exact count of multi-line queues. If the rates may differ, both
+halves are false for all $k\ge2$ and $n\ge k+4$, so already for $n=6$. This is proved by hand: if some letters are
+very fast and others very slow, the leading terms of the weights of the multi-line queues can be compared. In the second half
+a wrong order can be less probable than every cyclically descending one by any given factor. For $n\le5$ the
+conjecture is true for all rates. For equal rates the second half remains open, and it is true for $n\le12$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The process}
+
+Let $n\ge3$, and let $t_1,\dots,t_{n-1}$ be positive real numbers. The letters $1,\dots,n$ stand on the $n$ sites of a
+ring, one letter on every site. Every letter $i<n$ has a clock that rings at rate $1/t_i$, independently of the others. When
+it rings, the letter $i$ exchanges places with its left neighbor if this neighbor is larger than $i$. Otherwise nothing
+happens. We number the sites from left to right and write a state as a word $w=w_1w_2\cdots w_n$. The left neighbor of
+$w_1$ is $w_n$. This is the totally asymmetric simple exclusion process (TASEP) on a ring with many species of particles, in
+the case that there is one particle of every species. The letter $n$ never moves by itself and plays the role of an empty
+site. The numbers $1/t_i$ are called the \emph{rates} of the letters. If $t_1=\dots=t_{n-1}$, we say that the rates are equal.
+
+The process is irreducible: the letters $n-2,n-3,\dots,1$ can be brought, one after the other, to any place among the larger
+ones, and smaller letters never change the cyclic order of larger ones. If the letter $1$ then goes once around the ring, all
+letters have moved by one site. So there is a unique stationary distribution $\pi$. It is positive everywhere, and it does not
+change if the ring is rotated. For $n=3$ we have $\pi(123):\pi(132)=(t_1+t_2):t_2$.
+
+\subsection{The conjecture}
+
+Let $0\le k\le n$, and let the sites of the letters $1,\dots,k$ be given. There are $(n-k)!$ ways to put the letters
+$k+1,\dots,n$ on the other sites. We call them the \emph{fillings} of the given places. If we read the letters $k+1,\dots,n$
+of a filling from left to right and leave out the letters $1,\dots,k$, we get an order of these letters. The filling is
+called \emph{cyclically ascending} if this order is a rotation of $k+1,k+2,\dots,n$, and \emph{cyclically descending} if it
+is a rotation of $n,n-1,\dots,k+1$.
+
+\begin{conjecture}[Aas and Sj\"ostrand {\cite[Conjecture 8.1]{AS}}]\label{conj}
+For all $k$ and all places of the letters $1,\dots,k$ the most probable filling is cyclically ascending and the least
+probable filling is cyclically descending.
+\end{conjecture}
+
+We call the two statements the first and the second half of the conjecture. In \cite{AS} they are formulated for the order of
+the letters $k+1,\dots,n$, under the condition that the letters $1,\dots,k$ are at the given places. An example there shows
+that different rotations of an order are distinguished, as here: for $n=8$ and the places
+$*\,3\,*\,4\,*\,*\,2\,1$ the authors name $7\,3\,8\,4\,5\,6\,2\,1$ as the most probable and $6\,3\,5\,4\,8\,7\,2\,1$ as the
+least probable filling. The conjecture is stated for arbitrary rates, in the preprint \cite{AS} and also in the extended
+abstract \cite[Conjecture 7.1]{ASf}. The authors report that they checked it with a computer for equal rates and $n\le10$. We
+have not seen the journal version of \cite{AS}.
+
+\subsection{What was known}
+
+If the letters $1,\dots,k$ stand on neighboring sites, then the order of the other letters is independent of the order of
+the letters $1,\dots,k$ \cite[Corollary 2.4]{AS}. The conjecture is about what happens if small and large letters are mixed.
+
+For $k=0$ the conjecture says that up to rotation $1\,2\cdots n$ is the most probable permutation and $n\cdots2\,1$ the least
+probable one, and this contains the case $k=1$. For equal rates the first of these statements is part of a conjecture of Lam
+\cite[Conjecture 1]{Lam}. Aas extended it to arbitrary rates and tested it for $n\le10$ \cite[Conjecture 1.13.6]{Aas}. The
+second statement is easy, as Aas noted \cite[Section 1.13]{Aas}, see Proposition~\ref{prop:true}.
+
+The stationary distribution is known from the multi-line queues of Ferrari and Martin \cite{FM}. Unequal rates go back to Lam
+and Williams \cite{LW}. Ayyer and Linusson \cite{AL} found the weights of the queues for them, and Arita and Mallick \cite{AM}
+proved that these weights are right. Another proof, by Linusson and Martin, is mentioned in \cite{AS}. We have found no later
+work on Conjecture~\ref{conj}.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:equal}
+Let all rates be equal. Then the first half of Conjecture~\ref{conj} is false for $n=13$ and $k=5$, and also for $n=13$ and
+$k=6$. Both halves are true for all $n\le12$ and all $k$.
+\end{theorem}
+
+For $k=5$ the places are $2\;4\;1\;*\;*\;*\;*\;*\;*\;5\;3\;*\;*$. The filling
+\begin{equation}\label{eq:word}
+  2\;4\;1\;\;7\;8\;9\;10\;11\;12\;\;5\;3\;\;6\;13
+\end{equation}
+is more probable than each of the eight cyclically ascending ones. The best of these is
+$2\;4\;1\;\;8\;9\;10\;11\;12\;13\;\;5\;3\;\;6\;7$, and its probability is smaller by $0.28$ percent. The proof is an exact count
+of multi-line queues, which was done with a computer (Section~\ref{sec:equal}).
+
+\begin{theorem}\label{thm:unequal}
+Let $k\ge2$ and $n\ge k+4$.
+\begin{enumerate}
+\item[(a)] There are rates and places of the letters $1,\dots,k$ for which the most probable filling is not cyclically
+ascending.
+\item[(b)] For every $K>0$ there are rates and places of the letters $1,\dots,k$, and there is a filling, such that this
+filling is not cyclically descending and every cyclically descending filling is more than $K$ times as probable as this one.
+\end{enumerate}
+\end{theorem}
+
+The proof in Section~\ref{sec:unequal} does not use a computer. In the smallest case $n=6$, $k=2$ the conjecture already
+fails for simple rates, see Table~\ref{tab:six}.
+
+\begin{proposition}\label{prop:true}
+\begin{enumerate}
+\item[(a)] (Aas) For $k\le1$ the second half of Conjecture~\ref{conj} is true for all $n$ and all rates.
+\item[(b)] Both halves are true for all rates if $n\le5$, if $n=6$ and $k\ne2$, and if $n=7$ and $k\notin\{2,3\}$.
+\end{enumerate}
+\end{proposition}
+
+Part (b) is a computation with polynomials (Section~\ref{sec:small}). So the smallest $n$ for which the conjecture can fail
+is $6$, and for equal rates it is $13$. The second half remains open for equal rates.
+
+\subsection{Why it fails}\label{sec:why}
+
+The explicit counterexamples to the first half in this paper, for equal and for unequal rates, have up to rotation the form
+\begin{equation}\label{eq:shape}
+  A\;\;(k+2)\;(k+3)\cdots(n-1)\;\;B\;\;(k+1)\;n,
+\end{equation}
+where $A$ and $B$ consist of the letters $1,\dots,k$. One of them is \eqref{eq:word}. If a filling is cyclically
+ascending and has the letter $k+1$ directly after $B$, then the letter $k+2$ has to follow $k+1$. In \eqref{eq:shape} it stands
+at the front of the longer group of large letters instead.
+
+For unequal rates this can be understood. A very fast letter is almost never found directly to the right of a larger one, because
+it jumps over it at once. A very slow letter behaves almost like the letter $n$, which never moves by itself. But if it moves
+by itself, which is rare, it has a larger right neighbor afterwards. So it is found at places with a larger right neighbor a
+little more often than at places with a smaller one. Now let the letter $k+1$ be very fast, and let the letters
+$k+2,\dots,n-1$ be very slow. Then these letters and $n$ are almost interchangeable, and first of all the letter $k+1$ needs its
+best place. If this place is directly after $B$, then the ascending filling $A\,(k+3)\cdots n\,B\,(k+1)\,(k+2)$ competes with
+\eqref{eq:shape}. Here the slow letter $k+2$ has a small right neighbor, the first letter of $A$, and in \eqref{eq:shape} it
+has the larger right neighbor $k+3$. So \eqref{eq:shape} wins. For equal rates we have no explanation of this kind.
+
+In the counterexamples to the second half the letter $k+2$ is very slow and all other large letters are very fast. The word is
+\[
+  A\;\;n\;(n-1)\cdots(k+3)\;(k+1)\;\;B\;\;(k+2).
+\]
+In its long group every letter except $n$ is fast and stands behind larger ones, so many quick jumps are waiting to happen. In
+a cyclically descending filling fewer of them are possible, because the slow letter $k+2$ stands in the long group or because
+the group is broken.
+
+\section{Multi-line queues}\label{sec:queues}
+
+\subsection{Rows}
+
+We need words with empty sites. For $0\le m\le n-1$ let $\WW_m$ be the set of the words of length $n$ in which each of the
+letters $1,\dots,m$ occurs once and the other $n-m$ sites are empty. We write $E$ for an empty site and $E^j$ for $j$
+empty sites one after the other.
+
+Let $1\le m\le n-1$, $u\in\WW_{m-1}$ and $w\in\WW_m$, and let $S$ be the set of the $m$ sites of $w$ that are not empty. The
+letters $1,2,\dots,m-1$ of $u$ walk in this order, one after the other. A letter begins at its site in $u$ and goes to the
+right until it comes to a site of $S$ that is still free. It takes this site. If it begins at a free site of $S$, it stays
+there. At the end one site of $S$ is free, and it gets the letter $m$. If the result is $w$, we say that $u$ \emph{is turned
+into} $w$ and write $u\to w$. A letter \emph{visits} the empty sites of $w$ over which it walks, also the site where it begins if
+this site is empty in $w$. An empty site of $w$ has the weight $t_a$, where $a$ is the smallest letter that visits it, and the
+weight $t_m$ if none of the letters $1,\dots,m-1$ visits it. Let $\operatorname{wt}(u,w)$ be the product of the weights of the
+$n-m$ empty sites of $w$. We define
+\begin{equation}\label{eq:rec}
+  [E^n]=1,\qquad [w]=\sum_{u\to w}\operatorname{wt}(u,w)\,[u]\quad(w\in\WW_m,\ 1\le m\le n-1).
+\end{equation}
+If we carry out this recursion, $[w]$ becomes a sum over sequences of $n-1$ rows. These sequences are the multi-line queues
+with bottom row $w$, and the summands are their weights \cite[Section 3]{AS}.
+
+\begin{theorem}[Ferrari and Martin \cite{FM}, Arita and Mallick \cite{AM}, see {\cite[Theorem 3.1]{AS}}]\label{thm:queues}
+Let $w$ be a permutation of $1,\dots,n$, and regard the letter $n$ as an empty site, so that $w\in\WW_{n-1}$. Then
+$\pi(w)=[w]/Z$, where $Z$ does not depend on $w$.
+\end{theorem}
+
+By \eqref{eq:rec} every $[w]$ is a polynomial in $t_1,\dots,t_m$ with nonnegative whole coefficients, and it does not change
+if $w$ is rotated. For two polynomials we write $f\ge g$ if all coefficients of $f-g$ are nonnegative. Then $f\ge g$ also
+holds for the values at all positive $t_1,t_2,\dots$. For example, for $n=3$ we get $[1\,2\,E]=t_1^2(t_1+t_2)$ and
+$[1\,E\,2]=t_1^2t_2$. (Figure~1 of \cite{AS} has $t_1$ and $t_2$ exchanged in the values of $\pi$.)
+
+\begin{lemma}\label{lem:starts}
+Let $1\le m\le n-1$, $u\in\WW_{m-1}$ and $w\in\WW_m$. Then $u\to w$ if and only if the following holds for every letter $a<m$:
+if one goes from the site of $a$ in $w$ to the left, one reaches the site of $a$ in $u$ before one meets a letter of $w$ that
+is larger than $a$.
+\end{lemma}
+
+\begin{proof}
+Suppose that the letters $1,\dots,a-1$ have taken their sites in $w$. Then the free sites of $S$ are the sites of
+$a,a+1,\dots,m$ in $w$. So the letter $a$ takes its own site in $w$ if and only if it does not come to the site of a larger
+letter before. The site where it begins counts here. Now the claim follows by induction on $a$.
+\end{proof}
+
+\subsection{Leading terms}
+
+For $w\in\WW_m$ with $m\ge1$ let $w^-\in\WW_{m-1}$ be the word that we get if we replace the letter $m$ by $E$.
+
+\begin{lemma}\label{lem:leading}
+Let $1\le m\le n-1$ and $w\in\WW_m$.
+\begin{enumerate}
+\item[(a)] We have $[w]=t_m^{n-m}[w^-]+R$ with a polynomial $R\ge0$ in which all exponents of $t_m$ are smaller than $n-m$. The
+polynomial $[w^-]$ does not contain $t_m$.
+\item[(b)] If the $l$ sites directly to the left of the letter $m$ are empty in $w$, then $[w]$ is divisible by $t_m^l$. If
+$l=n-m$, then $[w]=t_m^{n-m}[w^-]$.
+\item[(c)] Let $a_1,\dots,a_c$ be different letters of $w$ that are smaller than $m$. For every $i$ let the $l_i\ge1$ sites
+directly to the left of $a_i$ be empty in $w$. Let $u$ be the word that we get from $w^-$ if every $a_i$ is moved to the left
+by $l_i$ sites. Then
+\[
+  [w]\ge t_{a_1}^{l_1}\cdots t_{a_c}^{l_c}\,t_m^{\,n-m-l_1-\dots-l_c}\,[u].
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The weight $\operatorname{wt}(u,w)$ is equal to $t_m^{n-m}$ if and only if none of the letters $1,\dots,m-1$ visits an empty
+site of $w$. Then all these letters begin at sites of $S$, and by induction every one of them stays where it begins. So
+$u=w^-$. Conversely, $w^-\to w$ with the weight $t_m^{n-m}$. All other weights have a smaller exponent of $t_m$, and the
+polynomials $[u]$ with $u\in\WW_{m-1}$ do not contain $t_m$.
+
+(b) Suppose that a letter $a<m$ visits one of the $l$ sites. Then it goes on to the right, over the rest of the $l$ sites, to the
+site of $m$, which belongs to $S$. If this site is free, $a$ takes it. Otherwise a smaller letter has taken it before. In both
+cases the site does not get the letter $m$, a contradiction. So every weight is divisible by $t_m^l$. If $l=n-m$, all weights are
+$t_m^{n-m}$, and we have $R=0$ in (a).
+
+(c) By Lemma~\ref{lem:starts} we have $u\to w$. The letter $a_i$ visits the $l_i$ empty sites to the left of its site in $w$,
+and there are no other visits. So $\operatorname{wt}(u,w)$ is the product in front of $[u]$.
+\end{proof}
+
+By (a) and induction, $[w]$ contains the monomial $t_1^{n-1}t_2^{n-2}\cdots t_m^{n-m}$. In particular $[w]>0$ for all
+positive $t_1,t_2,\dots$.
+
+The next lemma compares the places of a slow letter $m$, that is, of a letter with a large $t_m$.
+
+\begin{lemma}\label{lem:slow}
+Let $2\le m\le n-1$ and $z\in\WW_{m-1}$. For an empty site $f$ of $z$ let $z_f\in\WW_m$ be the word that we get if we put
+the letter $m$ on the site $f$. There are polynomials $T_e(z)\ge0$ in $t_1,\dots,t_{m-1}$, one for every empty site $e$ of $z$, such that
+\[
+  [z_f]=t_m^{n-m}[z]+t_m^{n-m-1}\sum_{e\ne f}T_e(z)+(\text{terms with smaller powers of $t_m$})
+\]
+for every empty site $f$ of $z$. If the site directly to the right of $e$ is empty in $z$, then $T_e(z)=0$. If a letter $a$
+stands there, then $T_e(z)\ge t_a[u]$, where $u$ is the word that we get from $z$ if we move $a$ to $e$.
+\end{lemma}
+
+\begin{proof}
+Let $S'$ be the set of the $m-1$ sites of $z$ that are not empty. Consider all words $u\in\WW_{m-1}$ with the following property: if
+the letters $1,\dots,m-1$ of $u$ walk as above, with $S'$ in place of $S$, then the result is $z$, and $e$ is the only empty site
+of $z$ that is visited. Let $T_e(z)$ be the sum of $t_a[u]$ over these $u$, where $a$ is the smallest letter that visits $e$.
+
+By the definition of the weights, the terms of $[z_f]$ with the exponent $n-m-1$ of $t_m$ belong to those $u\to z_f$ for which
+exactly one empty site $e$ of $z_f$ is visited. As in the proof of Lemma~\ref{lem:leading}(b), no letter smaller than $m$ comes to
+the site $f$, because this site gets the letter $m$. So the letters walk as they do with $S'$ in place of $S'\cup\{f\}$, and
+$f$ is not visited. Conversely, if $u$ is one of the words in the definition of $T_e(z)$ and $e\ne f$, then no letter comes to
+$f$, and the walk with $S'\cup\{f\}$ gives $z_f$. This proves the formula.
+
+If the site to the right of $e$ is empty, then a letter that visits $e$ also visits this site. So there are no summands. If there is a
+letter $a$, then the word $u$ of the lemma has the property above: $a$ visits $e$ and takes its site in $z$, and the other letters
+stay where they are.
+\end{proof}
+
+\subsection{A very fast letter 1}
+
+\begin{lemma}\label{lem:fast}
+Let $w$ be a permutation of $1,\dots,n$, and let $w'$ be the permutation of $1,\dots,n-1$ that we get if we remove the letter $1$
+and lower all other letters by $1$. Then
+\[
+  [w]=t_1^{n-1}\bigl([w']^{+}+t_1G\bigr)
+\]
+with a polynomial $G\ge0$, where $[w']^{+}$ is the polynomial $[w']$ for the ring with $n-1$ sites, with
+$t_2,\dots,t_{n-1}$ in place of $t_1,\dots,t_{n-2}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:rec}, $[w]$ is the sum of the products of the weights over all sequences
+$E^n\to u_1\to u_2\to\dots\to u_{n-1}=w$ with $u_m\in\WW_m$. The first step always has the weight $t_1^{n-1}$. A product has no
+further factor $t_1$ if and only if the letter $1$ visits no empty site in the other steps. Since it is the first letter that
+walks, it then stands at the same site $c$ in all words $u_m$. The other letters pass this site without a visit. If we remove the
+site $c$ from all words $u_1,\dots,u_{n-1}$ and lower the letters by $1$, we get a sequence for the ring with $n-1$ sites that ends with
+$w'$, and the steps have the same weights, with $t_{a+1}$ in place of $t_a$. Every such sequence arises exactly once.
+\end{proof}
+
+So if $t_1$ tends to $0$, then $[w]/t_1^{n-1}$ tends to $[w']^+$. A very fast letter $1$ runs around the ring, and the
+others do not feel where it is.
+
+\section{Unequal rates}\label{sec:unequal}
+
+\subsection{The first half}
+
+For two letters the recursion \eqref{eq:rec} is easy. Let $z\in\WW_2$, and let $g$ be the number of empty sites that one
+passes if one goes from the letter $2$ to the right to the letter $1$. Then
+\begin{equation}\label{eq:two}
+  [z]=t_1^{n-1}Q_g,\qquad Q_g=\sum_{h=0}^gt_1^h\,t_2^{\,n-2-h}.
+\end{equation}
+Indeed, the letter $1$ of $u\in\WW_1$ begins at its site in $z$ or $h\le g$ sites further to the left, and it visits $h$ empty
+sites.
+
+\begin{proposition}\label{prop:first}
+Let $n\ge6$ and $t_1,t_2>0$. There are $t_3,\dots,t_{n-1}>0$ such that the word
+\[
+  v=1\;4\;5\cdots(n-1)\;2\;3\;n
+\]
+is more probable than every cyclically ascending filling of the same places of $1$ and $2$.
+\end{proposition}
+
+\begin{proof}
+Let $r=n-4\ge2$. The places are $1\,*^r\,2\,*\,*$. Let $t_5=\dots=t_{n-1}=T$, and let $M=1+2+\dots+(n-5)$. For a filling $x$ let
+$x^\circ\in\WW_4$ be the word that we get if we replace the letters $5,\dots,n$ by $E$. We apply Lemma~\ref{lem:leading}(a) to the
+letters $n-1,n-2,\dots,5$. The letter $j$ contributes at most the factor $T^{n-j}$, so
+\[
+  [x]=T^M[x^\circ]+(\text{terms with smaller powers of $T$}).
+\]
+Hence it is enough to find $t_3$ and $t_4$ such that $[v^\circ]>[x^\circ]$ for all cyclically ascending fillings $x$. Then every
+sufficiently large $T$ will do. We have
+\[
+  v^\circ=1\,4\,E^{r-1}\,2\,3\,E,
+\]
+and the $r+2$ words $x^\circ$ are
+\[
+  1\,E^r\,2\,3\,4,\qquad 1\,4\,E^{r-1}\,2\,E\,3,\qquad 1\,E^i\,3\,4\,E^{r-2-i}\,2\,E\,E\ \ (0\le i\le r-2),\qquad
+  1\,E^{r-1}\,3\,2\,4\,E .
+\]
+
+\emph{The place of the letter $3$.} By Lemma~\ref{lem:leading}(a) the coefficient of $t_4^r$ in $[y]$ is $[y^-]$ for every $y\in\WW_4$. For
+$v^\circ$ and for the first word in the list, $y^-$ is
+\[
+  z=1\,E^r\,2\,3\,E .
+\]
+For the other words it is $1\,E^r\,2\,E\,3$ or $1\,E^i\,3\,E^{r-1-i}\,2\,E\,E$ with $0\le i\le r-1$. We claim that $[z]$ is larger
+than all these if $t_3$ is small enough. For $t_3=0$ the polynomials of $1\,E^r\,2\,E\,3$ and of the words with $i\ge1$ vanish by
+Lemma~\ref{lem:leading}(b), because an empty site is directly to the left of the letter $3$. It remains to consider the word
+$y_0=1\,3\,E^{r-1}\,2\,E\,E$.
+
+For $t_3=0$ only those $u$ count in \eqref{eq:rec} for which every empty site is visited by $1$ or $2$. Let $u\to y_0$ be such a word.
+In $y_0$ the letters $1,3,2$ are at the sites $1,2,n-2$. By Lemma~\ref{lem:starts} the letter $2$ of $u$ is at one of the sites
+$3,\dots,n-2$, and the letter $1$ at $n-1$, $n$ or $1$. So the letter $2$ has to begin at the site $3$ and to visit the $r-1$
+empty sites from there to $n-3$, and the letter $1$ has to begin at $n-1$ and to visit $n-1$ and $n$. By \eqref{eq:two}, with $g=n-5$, we get
+\[
+  [y_0]=t_1^{n-1}\cdot t_1^2t_2^{r-1}Q_{n-5}\qquad\text{for }t_3=0.
+\]
+For $z$ one of the words $u$ has the letter $2$ at the site $2$ and the letter $1$ at the site $n$. The letter $1$ visits $n$, and the
+letter $2$ visits the $r$ empty sites $2,\dots,n-3$. Here $g=n-3$, so
+\[
+  [z]\ge t_1^{n-1}\cdot t_1t_2^{r}Q_{n-3}\qquad\text{for }t_3=0.
+\]
+Now $t_2Q_{n-3}$ is the sum of $t_1^ht_2^{n-1-h}$ over $0\le h\le n-3$, and $t_1Q_{n-5}$ is the sum of the same terms over $1\le h\le n-4$.
+So $t_2Q_{n-3}>t_1Q_{n-5}$, and $[z]>[y_0]$ for $t_3=0$. By continuity the claim holds for all sufficiently small $t_3>0$. We fix such a $t_3$.
+
+\emph{The place of the letter $4$.} If $t_4$ is large enough, then $[v^\circ]$ is larger than $[x^\circ]$ for all words $x^\circ$ in the list
+except the first one, because the coefficient of $t_4^r$ is larger. The words $v^\circ$ and $1\,E^r\,2\,3\,4$ arise from $z$ if we put the
+letter $4$ on the site $2$ and on the site $n$. By Lemma~\ref{lem:slow}
+\[
+  [v^\circ]-[1\,E^r\,2\,3\,4]=t_4^{r-1}\bigl(T_n(z)-T_2(z)\bigr)+(\text{terms with smaller powers of $t_4$}).
+\]
+We have $T_2(z)=0$, because the site $3$ is empty in $z$, since $r\ge2$. And we have $T_n(z)\ge t_1[E^{r+1}\,2\,3\,1]>0$, because the
+letter $1$ is directly to the right of the site $n$. So the difference is positive if $t_4$ is large enough.
+\end{proof}
+
+\subsection{The second half}
+
+\begin{proposition}\label{prop:second}
+Let $n\ge6$, $t_1,t_2>0$ and $K>0$. There are $t_3,\dots,t_{n-1}>0$ such that for the word
+\[
+  v=1\;n\;(n-1)\cdots5\;3\;2\;4
+\]
+every cyclically descending filling of the same places of $1$ and $2$ is more than $K$ times as probable as $v$.
+\end{proposition}
+
+\begin{proof}
+Again let $r=n-4\ge2$. The places are $1\,*^{r+1}\,2\,*$. For $3\le i\le n$ let $x_i$ be the cyclically descending filling with the letter
+$i$ at the site $n$, so
+\[
+  x_i=1\;(i-1)\cdots3\;n\;(n-1)\cdots(i+1)\;2\;i .
+\]
+In the words $v$, $x_3$ and $x_4$ the letters $n,n-1,\dots,5$ stand directly one after the other in this order. We apply
+Lemma~\ref{lem:leading}(b) to the letters $n-1,n-2,\dots,5$. Each time all empty sites are directly to the left of the letter. With
+$F=\prod_{j=5}^{n-1}t_j^{n-j}$ we get
+\[
+  [v]=F\,[1\,E^r\,3\,2\,4],\qquad[x_3]=F\,[1\,E^r\,4\,2\,3],\qquad[x_4]=F\,[1\,3\,E^r\,2\,4].
+\]
+
+\emph{The words $x_3$ and $x_4$.} By Lemma~\ref{lem:leading}(a)
+\[
+  [1\,E^r\,3\,2\,4]=t_4^r\,[1\,E^r\,3\,2\,E]+(\text{terms with smaller powers of $t_4$}),
+\]
+and $[1\,E^r\,3\,2\,E]$ is divisible by $t_3^r$ by Lemma~\ref{lem:leading}(b). On the other hand, Lemma~\ref{lem:leading}(b) and (c) give
+\[
+  [1\,E^r\,4\,2\,3]=t_4^r\,[1\,E^{r+1}\,2\,3]\ge t_4^rL_3,\qquad L_3=t_2^{r+1}\,[1\,2\,E^{n-2}],
+\]
+where the letter $2$ was moved to the left over $r+1$ empty sites. Similarly Lemma~\ref{lem:leading}(a) and (c) give
+\[
+  [1\,3\,E^r\,2\,4]\ge t_4^r\,[1\,3\,E^r\,2\,E]\ge t_4^rL_4,\qquad L_4=t_1t_2^r\,[E\,E\,2\,E^r\,1],
+\]
+where the letter $2$ was moved over $r$ empty sites and the letter $1$ to the site $n$. The numbers $L_3$ and $L_4$ are positive and do not
+depend on $t_3$. So we can first choose $t_3$ so small that $K[1\,E^r\,3\,2\,E]$ is smaller than $L_3$ and $L_4$, and then $t_4$ so large that
+$K[1\,E^r\,3\,2\,4]$ is smaller than $t_4^rL_3$ and $t_4^rL_4$. Then $K[v]<[x_3]$ and $K[v]<[x_4]$ for all $t_5,\dots,t_{n-1}$.
+
+\emph{The other words.} Now $t_1,\dots,t_4$ are fixed. Let $t_5=\dots=t_{n-1}=\varepsilon\le1$ and $M=1+2+\dots+(n-5)$. Then
+$[v]=\varepsilon^M[1\,E^r\,3\,2\,4]$. For $5\le i\le n$ we show that $[x_i]\ge c_i\varepsilon^{M-1}$ with a number $c_i>0$ that does not
+depend on $\varepsilon$. We replace the letters $n-1,n-2,\dots,5$ by $E$, one after the other. With one exception we use
+Lemma~\ref{lem:leading}(a) in the form $[x]\ge t_j^{n-j}[x^-]$ for the letter $j$. If $i\le n-1$, the exception is the letter $j=i$. When it is its
+turn, the word is $1\,(i-1)\cdots3\,E^{n-i}\,2\,i$, and Lemma~\ref{lem:leading}(c) for the letter $2$ gives a lower bound with the factor
+$t_2^{n-i}$ in place of $\varepsilon^{n-i}$. If $i=n$, the exception is the first letter $j=n-1$. The word is
+$1\,(n-1)\cdots3\,2\,E$, and Lemma~\ref{lem:leading}(c) for the letter $1$ gives the factor $t_1$ in place of $\varepsilon$. In the end we
+have the factor $\varepsilon$ at most $M-1$ times, a power of $t_1$ or $t_2$, and the positive weight of a word in $\WW_4$. This proves the bound.
+Hence $[v]/[x_i]$ tends to $0$ with $\varepsilon$, and for small $\varepsilon$ we have $K[v]<[x_i]$ for all $i$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unequal}}
+
+For $k=2$ the theorem follows from Propositions~\ref{prop:first} and~\ref{prop:second}, since $n\ge6$. Let $k>2$, and suppose that the
+theorem is true for $k-1$ and $n-1$. We take rates and places for $n-1$ and $k-1$ as in the theorem. We raise every letter by $1$, put a new
+letter $1$ between any two neighboring sites, and give the old letters their old rates. The fillings of the old and of the new places correspond to
+each other, and cyclically ascending and cyclically descending fillings remain so. By Lemma~\ref{lem:fast} the quotients of the weights of the new
+fillings tend to the old quotients if $t_1$ tends to $0$. The claims are finitely many strict inequalities between such quotients and
+constants, so they hold for all sufficiently small $t_1$. Since $n-k$ does not change, we get the theorem by induction on $k$. \qed
+
+\section{Equal rates}\label{sec:equal}
+
+\subsection{The examples with 13 letters}
+
+Let $t_1=\dots=t_{n-1}=1$. Then $[w]$ is the number $N(w)$ of multi-line queues with bottom row $w$, and by Lemma~\ref{lem:starts}
+\begin{equation}\label{eq:count}
+  N(w)=\sum_{u\to w}N(u),
+\end{equation}
+where the words $u$ are found by moving letters to the left. There are $\binom n1\binom n2\cdots\binom n{n-1}$ multi-line queues in all, so
+$\pi(w)$ is $N(w)$ divided by this product. Table~\ref{tab:thirteen} has the numbers for the word \eqref{eq:word} and for the eight
+cyclically ascending fillings of the same places. The first number is the largest one, and this is the first claim of Theorem~\ref{thm:equal}.
+
+\begin{table}[ht]
+\caption{Equal rates, $n=13$, $k=5$: the number $N(w)$ of multi-line queues for the word \eqref{eq:word} and for all cyclically ascending
+fillings of the same places}\label{tab:thirteen}
+\begin{tabular}{l@{\qquad}r}
+\toprule
+$w$ & $N(w)$\\
+\midrule
+$2\;4\;1\;\;7\;8\;9\;10\;11\;12\;\;5\;3\;\;6\;13$ & 255\,645\,104\,512\,645\,164\,240\\
+\midrule
+$2\;4\;1\;\;8\;9\;10\;11\;12\;13\;\;5\;3\;\;6\;7$ & 254\,926\,593\,475\,353\,676\,800\\
+$2\;4\;1\;\;6\;7\;8\;9\;10\;11\;\;5\;3\;\;12\;13$ & 253\,894\,400\,255\,569\,735\,728\\
+$2\;4\;1\;\;7\;8\;9\;10\;11\;12\;\;5\;3\;\;13\;6$ & 111\,505\,996\,619\,664\,930\,360\\
+$2\;4\;1\;\;13\;6\;7\;8\;9\;10\;\;5\;3\;\;11\;12$ & 86\,403\,911\,659\,188\,799\,896\\
+$2\;4\;1\;\;12\;13\;6\;7\;8\;9\;\;5\;3\;\;10\;11$ & 29\,449\,788\,412\,897\,441\,512\\
+$2\;4\;1\;\;11\;12\;13\;6\;7\;8\;\;5\;3\;\;9\;10$ & 10\,799\,455\,076\,220\,282\,120\\
+$2\;4\;1\;\;10\;11\;12\;13\;6\;7\;\;5\;3\;\;8\;9$ & 4\,471\,472\,817\,494\,210\,880\\
+$2\;4\;1\;\;9\;10\;11\;12\;13\;6\;\;5\;3\;\;7\;8$ & 2\,123\,438\,072\,757\,724\,800\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $k=6$ the places are $1\;2\;5\;3\;*\;*\;*\;*\;*\;6\;4\;*\;*$. The filling $1\;2\;5\;3\;\;8\;9\;10\;11\;12\;\;6\;4\;\;7\;13$ has
+$537\,123\,090\,555\,936\,561\,600$ multi-line queues. The best cyclically ascending one is $1\;2\;5\;3\;\;9\;10\;11\;12\;13\;\;6\;4\;\;7\;8$
+with $537\,011\,290\,479\,765\,024\,000$ queues.
+
+The places were found by a local search with floating point numbers. We did not compute all words with $13$ letters, so there may be more
+examples of this size.
+
+These numbers were computed in several ways. One program goes up from the word through the rows with \eqref{eq:count}, collects the words
+that are needed in every row, and then adds up from the top. It also does this for the mirror image of the word. With equal rates the process does not
+change if every letter $i$ is replaced by $n+1-i$ and the ring is read from right to left, because a jump of a letter over a larger left
+neighbor becomes a jump of the same kind. So a word and its mirror image have the same number of queues, although their rows contain
+different words. A second program uses this symmetry to remove letters from both ends. It first replaces the smallest
+letters, one after the other, by equal letters $0$, which are the empty sites of the mirror image, and then the largest ones by
+empty sites. All results agree.
+
+\subsection{All words with at most 12 letters}
+
+For $n\le12$ a program computed $N(w)$ for all words up to rotation, that is, for $11!=39\,916\,800$ words if $n=12$. It then checked the
+balance equations of the process,
+\[
+  \#\{\text{letters of $w$ with a larger left neighbor}\}\cdot N(w)=\sum_{v}N(v),
+\]
+where the sum runs over the words $v$ from which one jump leads to $w$. They hold for all words. Since the process is irreducible, the numbers
+$N(w)$ are proportional to $\pi(w)$. So this part does not depend on Theorem~\ref{thm:queues}. Then the program went through all $k$ and all
+places of the letters $1,\dots,k$ and found that both halves of the conjecture are true. This completes the proof of Theorem~\ref{thm:equal}.
+
+\begin{table}[ht]
+\caption{Equal rates: the smallest quotients over all $k\le n-3$ and all places. First half: the most probable cyclically ascending filling
+against the most probable other one. Second half: the least probable filling that is not cyclically descending against the least probable cyclically
+descending one}\label{tab:quotients}
+\begin{tabular}{l@{\quad}ccccccccc}
+\toprule
+$n$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+first half & 1.800 & 1.627 & 1.501 & 1.410 & 1.304 & 1.158 & 1.112 & 1.064 & 1.038\\
+second half & 3.000 & 2.750 & 2.600 & 2.500 & 2.429 & 2.375 & 2.333 & 2.300 & 2.273\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:quotients} shows how close the conjecture comes to failing. The conjecture is true for a given $n$ if and only if both quotients are at least
+$1$. In the first half the quotient falls quickly, and for $n=13$ it is at most $0.9972$ by Table~\ref{tab:thirteen}. At $n=10$, where the
+check of Aas and Sj\"ostrand ended, it was still $1.112$. In the second half the quotient is $2+\frac3{n-1}$ in all these cases, so there is no sign of a failure.
+
+\section{Small rings and simple rates}\label{sec:small}
+
+\subsection{Proof of Proposition~\ref{prop:true}}
+
+(a) If we apply Lemma~\ref{lem:leading}(b) to the word $n\,(n-1)\cdots1$ and to the letters $n-1,n-2,\dots,1$, we get
+$[n\,(n-1)\cdots1]=t_1^{n-1}t_2^{n-2}\cdots t_{n-1}$. As we saw after Lemma~\ref{lem:leading}, every $[w]$ contains this monomial. So no permutation
+is less probable than $n\,(n-1)\cdots1$ and its rotations. For $k\le1$ and any place of the letter $1$ one of these rotations is a cyclically descending filling.
+This is the argument of Aas \cite[Section 1.13]{Aas}.
+
+(b) If $n-k\le2$, every filling is both cyclically ascending and cyclically descending, so there is nothing to show. For $n\le7$ a program
+computed the polynomials $[w]$ of all words with \eqref{eq:rec}. The pairs $(n,k)$ with $n-k\ge3$ in the proposition are those with $k=0$, those
+with $k=1$, and $(5,2)$, $(6,3)$, $(7,4)$. For these pairs and every filling $w$ there is a cyclically ascending filling $w'$ and a cyclically descending filling $w''$ of the same places such that
+$[w']\ge[w]\ge[w'']$, coefficient by coefficient. So both halves are true for all rates. \qed
+
+\subsection{Six letters}
+
+Table~\ref{tab:six} shows both failures for $n=6$ and $k=2$ with simple rates. The words are those of Propositions~\ref{prop:first}
+and~\ref{prop:second}. In the first example the letters $1$ and $2$ are at the sites $1$ and $4$, and $145236$ is more probable than all four
+cyclically ascending fillings. In the second example they are at the sites $1$ and $5$, and all four cyclically descending fillings are more than
+seven times as probable as $165324$.
+
+\begin{table}[ht]
+\caption{Two examples with $n=6$ and $k=2$. The rates of the letters $1,\dots,5$ are $100,100,1000,20,1$ in the first and $10,10,100,1,1000$ in the
+second example. The last column has the quotient of $\pi(w)$ and the probability of the first word of the example}\label{tab:six}
+\begin{tabular}{l@{\quad}c@{\quad}l@{\quad}l@{\quad}r}
+\toprule
+ & $w$ & $\pi(w)$ & & quotient\\
+\midrule
+first example & $145236$ & $4201717637/862455308616$ & $4.872\cdot10^{-3}$ & 1\phantom{.000}\\
+cyclically ascending & $156234$ & $4545080407/958283676240$ & $4.743\cdot10^{-3}$ & 0.974\\
+ & $134256$ & $1767269/1643711280$ & $1.075\cdot10^{-3}$ & 0.221\\
+ & $145263$ & $2248601323/8624553086160$ & $2.607\cdot10^{-4}$ & 0.054\\
+ & $163245$ & $509373923/8624553086160$ & $5.906\cdot10^{-5}$ & 0.012\\
+\midrule
+second example & $165324$ & $73921/8781264185760$ & $8.418\cdot10^{-9}$ & 1\phantom{.000}\\
+cyclically descending & $154326$ & $28025/439063209288$ & $6.383\cdot10^{-8}$ & 7.582\\
+ & $136524$ & $121895/54882901161$ & $2.221\cdot10^{-6}$ & 263.838\\
+ & $165423$ & $169750/54882901161$ & $3.093\cdot10^{-6}$ & 367.419\\
+ & $143625$ & $2615/362263374$ & $7.219\cdot10^{-6}$ & 857.505\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One may also ask for the most probable cyclic order of the large letters, that is, add up the probabilities of the $n-k$ fillings that belong
+to the rotations of one order. This does not save the first half: in the first example the four fillings with the cyclic order $3,6,4,5$ have the
+sum $6.262\cdot10^{-3}$, and the four cyclically ascending ones have only $6.138\cdot10^{-3}$.
+
+\subsection{Monotone rates}
+
+It does not help to assume that the rates increase or decrease with the letter.
+
+The first half fails for $n=6$ and the decreasing rates $1000,900,800,60,1$: the word $145236$ is more probable than all
+cyclically ascending fillings of its places, by a factor of $1.013$. It also fails for some increasing rates, because by continuity the
+counterexamples of Theorem~\ref{thm:equal} persist for all rates that are sufficiently close to each other.
+
+The second half fails for $n=6$ and the increasing rates $1,5,6,7,1000$: the word $165324$ is less probable than all cyclically
+descending fillings of its places, by a factor of $1.11$. It also fails for decreasing rates, but only by a little in the example that we
+found: for $n=8$, $k=3$ and the rates $100,100,100,100,1,1,1$ the word $18764253$ is less probable than all cyclically descending
+fillings of its places, by a factor of $1.0004$. By continuity the same is true for some strictly decreasing rates.
+
+\section{Programs}\label{sec:programs}
+
+Three programs in Python accompany this paper as ancillary files. They need no other packages and use only whole numbers and fractions.
+
+The program \file{verify.py} takes a few seconds. It computes the polynomials $[w]$ from \eqref{eq:rec} and checks the balance equations as
+identities between polynomials for $n\le6$, Lemmas~\ref{lem:leading}, \ref{lem:slow} and~\ref{lem:fast} for all words with $n\le6$,
+Proposition~\ref{prop:true}(b), Table~\ref{tab:six}, the other examples of Section~\ref{sec:small}, and Theorem~\ref{thm:unequal} for all pairs with
+$n\le8$, with explicit rates of the kind that is used in the proof.
+
+The program \file{equal\_rates.py} takes about a minute and $500$ MB. It counts the queues for both examples with $n=13$.
+
+The program \file{second\_check.py} takes a few seconds and shares no code with the others. For the examples with $n=6$ it solves the
+balance equations directly, without multi-line queues. It computes the other examples with unequal rates from the bottom row upwards, and it checks
+Theorem~\ref{thm:equal} for $n\le8$.
+
+Two programs in C++ are in the repository \url{https://github.com/dylanireland/tasep-ring-conditional-order}. The program
+\file{all\_words.cpp} checks all words with $n\le12$ and equal rates and gives Table~\ref{tab:quotients}. The program \file{thirteen.cpp} computes both
+examples with $n=13$, together with the mirror images. They use whole numbers with $128$ bits and take a few minutes.
+
+The proof of Theorem~\ref{thm:unequal} and of Proposition~\ref{prop:true}(a) uses no computation.
+
+\section{Open questions}
+
+(1) Is the second half of Conjecture~\ref{conj} true for equal rates?
+
+(2) For which $n$ and $k$ is the first half true for equal rates? For $k=0$ this is the question of Lam. For $2\le k\le n-3$ we
+know no pair with $n\ge13$ for which it is true.
+
+(3) Is the conjecture true for all rates if $n-k=3$? For $n\le7$ this is contained in Proposition~\ref{prop:true}, and in these cases
+\file{verify.py} finds more. Let the places of the letters $1,\dots,n-2$ be given, and go from the letter $n-2$ to the right. Let $w$ have the
+letter $n-1$ in the first of the two free places, and let $w'$ have it in the second one. Then $[w]\ge[w']$, coefficient by coefficient. If this
+is true for all $n$, then so is the conjecture for $n-k=3$, because $w$ is a cyclically ascending and $w'$ a cyclically descending filling of the
+places of $1,\dots,n-3$, and all fillings come in such pairs. Then the condition $n\ge k+4$ in Theorem~\ref{thm:unequal} could not be weakened.
+
+(4) By which factor can a filling beat all cyclically ascending ones? A numerical search with unequal rates gave factors of $1.04$, $1.14$ and
+$1.33$ for $n=6$, $7$ and $8$. Is there an upper bound for all $n$?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Aas}
+E. Aas, \emph{A Markov process on cyclic words}, Ph.D. thesis, KTH Royal Institute of Technology, Stockholm, 2014.
+\url{https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-156862}.
+
+\bibitem{AS}
+E. Aas and J. Sj\"ostrand, A product formula for the TASEP on a ring, \emph{Random Structures Algorithms} \textbf{48} (2016),
+247-259. Quoted from the preprint \href{https://arxiv.org/abs/1312.2493}{arXiv:1312.2493}.
+
+\bibitem{ASf}
+E. Aas and J. Sj\"ostrand, A product formula for the TASEP on a ring (extended abstract), in: \emph{26th International Conference on
+Formal Power Series and Algebraic Combinatorics (FPSAC 2014)}, Discrete Math. Theor. Comput. Sci. Proc. AT (2014), 633-642.
+\href{https://doi.org/10.46298/dmtcs.2429}{doi:10.46298/dmtcs.2429}.
+
+\bibitem{AM}
+C. Arita and K. Mallick, Matrix product solution to an inhomogeneous multi-species TASEP, \emph{J. Phys. A} \textbf{46} (2013),
+085002. \href{https://arxiv.org/abs/1209.1913}{arXiv:1209.1913}.
+
+\bibitem{AL}
+A. Ayyer and S. Linusson, An inhomogeneous multispecies TASEP on a ring, \emph{Adv. in Appl. Math.} \textbf{57} (2014), 21-43.
+\href{https://arxiv.org/abs/1206.0316}{arXiv:1206.0316}.
+
+\bibitem{FM}
+P. A. Ferrari and J. B. Martin, Stationary distributions of multi-type totally asymmetric exclusion processes, \emph{Ann. Probab.}
+\textbf{35} (2007), 807-832. \href{https://arxiv.org/abs/math/0501291}{arXiv:math/0501291}.
+
+\bibitem{Lam}
+T. Lam, The shape of a random affine Weyl group element and random core partitions, \emph{Ann. Probab.} \textbf{43} (2015),
+1643-1662. \href{https://arxiv.org/abs/1102.4405}{arXiv:1102.4405}.
+
+\bibitem{LW}
+T. Lam and L. Williams, A Markov chain on the symmetric group that is Schubert positive?, \emph{Exp. Math.} \textbf{21} (2012),
+189-192. \href{https://arxiv.org/abs/1102.4406}{arXiv:1102.4406}.
+
+\end{thebibliography}
+
+\end{document}
