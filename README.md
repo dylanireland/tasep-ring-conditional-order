@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07611](https://hexagonmath.org/2612.07611).
 
 In 2013 E. Aas and J. Sjöstrand made a conjecture about a random sorting process on a ring [1]. The paper in this
 repository, [paper.tex](paper.tex), shows that it is false, for one of its two halves even in the case that they had
