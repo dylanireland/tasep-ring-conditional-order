@@ -82,8 +82,7 @@ examples with 13 numbers. These counts are proportional to the probabilities.
 These need gcc or clang, 1 GB of memory and a few minutes each. The first one checks equal rates for up to 12
 numbers, for every arrangement. The second one counts the examples with 13 numbers in two other ways.
 
-The last line of every program has to be CONFIRMED. All of them use whole numbers and fractions, without rounding, and
-run on GitHub after every change.
+The last line of every program has to be CONFIRMED. All of them use whole numbers and fractions, without rounding.
 
 ## Earlier work
 
