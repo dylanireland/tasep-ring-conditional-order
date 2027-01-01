@@ -93,6 +93,8 @@ The last line of every program has to be CONFIRMED. All of them use whole number
   easy in this case. The results here say nothing against this conjecture.
 - The formula for the probabilities comes from Ferrari and Martin [4], for different rates from Ayyer and
   Linusson [5] and from Arita and Mallick [6].
+- Later work: on 28 December 2026 S. Senge gave [a proof](https://github.com/ssenge/LAIF/tree/HEAD/laif/tasep-ring-three-largest)
+  that the conjecture is true for all rates if n - k = 3, which answers a question of the paper.
 
 How the work was made is stated in the Acknowledgments of the paper.
 

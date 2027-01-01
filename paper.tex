@@ -95,8 +95,8 @@ second statement is easy, as Aas noted \cite[Section 1.13]{Aas}, see Proposition
 
 The stationary distribution is known from the multi-line queues of Ferrari and Martin \cite{FM}. Unequal rates go back to Lam
 and Williams \cite{LW}. Ayyer and Linusson \cite{AL} found the weights of the queues for them, and Arita and Mallick \cite{AM}
-proved that these weights are right. Another proof, by Linusson and Martin, is mentioned in \cite{AS}. We have found no later
-work on Conjecture~\ref{conj}.
+proved that these weights are right. Another proof, by Linusson and Martin, is mentioned in \cite{AS}. We have found no work on
+Conjecture~\ref{conj} between \cite{AS} and the first version of this paper. A later result is mentioned at question (3) in the last section.
 
 \subsection{Results}
 
@@ -318,14 +318,15 @@ is more probable than every cyclically ascending filling of the same places of $
 \end{proposition}
 
 \begin{proof}
-Let $r=n-4\ge2$. The places are $1\,*^r\,2\,*\,*$. Let $t_5=\dots=t_{n-1}=T$, and let $M=1+2+\dots+(n-5)$. For a filling $x$ let
-$x^\circ\in\WW_4$ be the word that we get if we replace the letters $5,\dots,n$ by $E$. We apply Lemma~\ref{lem:leading}(a) to the
-letters $n-1,n-2,\dots,5$. The letter $j$ contributes at most the factor $T^{n-j}$, so
+Let $r=n-4\ge2$. The places are $1\,*^r\,2\,*\,*$. For a filling $x$ and $4\le j\le n-1$ let $x^{(j)}\in\WW_j$ be the word that we get if we
+replace the letters $j+1,\dots,n$ by $E$. Then $[x^{(n-1)}]=[x]$, and Lemma~\ref{lem:leading}(a) gives
 \[
-  [x]=T^M[x^\circ]+(\text{terms with smaller powers of $T$}).
+  [x^{(j)}]=t_j^{n-j}[x^{(j-1)}]+(\text{terms with smaller powers of $t_j$})\qquad(5\le j\le n-1),
 \]
-Hence it is enough to find $t_3$ and $t_4$ such that $[v^\circ]>[x^\circ]$ for all cyclically ascending fillings $x$. Then every
-sufficiently large $T$ will do. We have
+where the coefficients of all powers of $t_j$ contain only $t_1,\dots,t_{j-1}$. Suppose that $t_1,\dots,t_{j-1}$ are chosen such that
+$[v^{(j-1)}]>[x^{(j-1)}]$ for all cyclically ascending fillings $x$. There are only finitely many of them, so $[v^{(j)}]>[x^{(j)}]$ for all of them if
+$t_j$ is large enough. We write $x^\circ$ for $x^{(4)}$. Hence it is enough to find $t_3$ and $t_4$ such that $[v^\circ]>[x^\circ]$ for all cyclically
+ascending fillings $x$. Then we can choose $t_5,t_6,\dots,t_{n-1}$ one after the other, each of them large enough. We have
 \[
   v^\circ=1\,4\,E^{r-1}\,2\,3\,E,
 \]
@@ -599,6 +600,8 @@ know no pair with $n\ge13$ for which it is true.
 letter $n-1$ in the first of the two free places, and let $w'$ have it in the second one. Then $[w]\ge[w']$, coefficient by coefficient. If this
 is true for all $n$, then so is the conjecture for $n-k=3$, because $w$ is a cyclically ascending and $w'$ a cyclically descending filling of the
 places of $1,\dots,n-3$, and all fillings come in such pairs. Then the condition $n\ge k+4$ in Theorem~\ref{thm:unequal} could not be weakened.
+After the first version of this paper Senge \cite{Senge} gave a proof that the conjecture is true for $n-k=3$, all $n$ and all rates; the inequality
+coefficient by coefficient is left open there.
 
 (4) By which factor can a filling beat all cyclically ascending ones? A numerical search with unequal rates gave factors of $1.04$, $1.14$ and
 $1.33$ for $n=6$, $7$ and $8$. Is there an upper bound for all $n$?
@@ -642,6 +645,10 @@ T. Lam, The shape of a random affine Weyl group element and random core partitio
 \bibitem{LW}
 T. Lam and L. Williams, A Markov chain on the symmetric group that is Schubert positive?, \emph{Exp. Math.} \textbf{21} (2012),
 189-192. \href{https://arxiv.org/abs/1102.4406}{arXiv:1102.4406}.
+
+\bibitem{Senge}
+S. Senge, \emph{The order of the three largest particles in the TASEP on a ring}, 28 December 2026.
+\url{https://github.com/ssenge/LAIF/tree/HEAD/laif/tasep-ring-three-largest}.
 
 \end{thebibliography}
 
